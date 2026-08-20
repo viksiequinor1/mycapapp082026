@@ -1,0 +1,154 @@
+### For every new call ###
+### Get the service document 
+
+http://localhost:4004/odata/v4/CatalogService
+Authorization: Basic vikas:1234
+
+### Service metadata - describes skeleton of the service
+http://localhost:4004/odata/v4/CatalogService/$metadata
+
+### Fetch all employee records
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet
+Authorization: Basic vikas:1234
+
+### Fetch all employee records
+http://localhost:4004/odata/v2/CatalogService/EmployeeSet
+Authorization: Basic varun:4321
+
+### Count of employee -$count
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet/$count 
+
+### Get single employee data by key - 02BD2137-0890-1EEA-A6C2-BB55C197A7FB
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet/02BD2137-0890-1EEA-A6C2-BB55C197A7FB
+
+### Get call with pagination to load data chunk by chunk - $top $skip
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$top=2&$skip=2
+
+### Get data with filtering with - $filter - simple filter
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$filter=bankName eq 'My Bank of San Francisco'
+
+### Get data with filtering with - $filter - patter match
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$filter=contains(nameFirst, 'Su')
+
+
+### Get all the purchase Orders
+http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet
+Authorization: Basic vikas:1234
+
+### Get single purchase order with key -02BD2137-0890-1EEA-A6C2-BB55C1979000
+http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet(02BD2137-0890-1EEA-A6C2-BB55C1979000)
+
+### Get single purchase order with key -02BD2137-0890-1EEA-A6C2-BB55C1979000
+http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet/02BD2137-0890-1EEA-A6C2-BB55C1979000
+
+### Get with associaltion  -purchase orders with its items
+http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet/02BD2137-0890-1EEA-A6C2-BB55C1979000?$expand=Items
+
+### Get all the Order with all its items
+http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet?$expand=Items
+
+### Get data with filtering with - $filter - lambda function - all or any
+http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet?$expand=Items&$filter=Items/all(wa:wa/GROSS_AMOUNT gt 500)
+
+### POST employee data in database
+POST http://localhost:4004/odata/v4/CatalogService/EmployeeSet
+Content-Type: application/json
+Authorization: Basic varun:4321
+
+    {
+      "nameFirst": "Christiano1",
+      "nameMiddle": null,
+      "nameLast": "Ronaldo1",
+      "nameInitials": null,
+      "sex": "F",
+      "language": "E",
+      "phoneNumber": "+1 224 374 524",
+      "email": "chris@iviksi.com",
+      "loginName": "SPRINGS",
+      "Currency_code": "USD",
+      "salaryAmount": 100000,
+      "accountNumber": "46789",
+      "bankId": "510000655",
+      "bankName": "RBI",
+      "country_code": null
+      
+    }
+
+### PATCH - update data      
+PATCH  http://localhost:4004/odata/v4/CatalogService/EmployeeSet/02BD2137-0890-1EEA-A6C2-BB55C197A7FB
+Content-Type: application/json
+
+{
+    "salaryAmount":99999999
+}
+
+### DELETE - remove database data
+DELETE http://localhost:4004/odata/v4/CatalogService/EmployeeSet/02BD2137-0890-1EEA-A6C2-BB55C197A7FB
+
+
+### GET service docuement for cdsservice
+http://localhost:4004/odata/v4/CDSService
+
+### GET the product data first
+http://localhost:4004/odata/v4/CDSService/ProductSet
+
+### GET single product data first
+http://localhost:4004/odata/v4/CDSService/ProductSet/74867AD200E41EDBA5D8B06B26EB4052
+
+### GET dependent data with lazy loading
+http://localhost:4004/odata/v4/CDSService/ProductSet/74867AD200E41EDBA5D8B06B26EB4052?$expand=To_Items
+
+### Deep Insert 
+POST http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet
+Content-Type: application/json
+
+{
+  "@odata.context": "$metadata#PurchaseOrderSet/$entity",
+  "GROSS_AMOUNT": 43534.96,
+  "NET_AMOUNT": 36584,
+  "TAX_AMOUNT": 6950.96,
+  "CURRENCY_code": "EUR",
+  "NODE_KEY": "02BD2137-0890-1EEA-A6C2-BB55C1981001",
+  "PO_ID": "300000001",
+  "PARTNER_GUID_NODE_KEY": "74867AD200E41EDBA5D8B06885AE0053",
+  "LIFECYCLE_STATUS": "N",
+  "OVERALL_STATUS": "P",
+  "NOTE": null,
+  "Items": [
+    {
+      "GROSS_AMOUNT": 1425.62,
+      "NET_AMOUNT": 1198,
+      "TAX_AMOUNT": 227.62,
+      "CURRENCY_code": "EUR",
+      "NODE_KEY": "02BD2137-0890-1EEA-A6C2-AB55C1979348",
+      "PARENT_KEY_NODE_KEY": "02BD2137-0890-1EEA-A6C2-BB55C1979001",
+      "PO_ITEM_POS": 10,
+      "PRODUCT_GUID_NODE_KEY": "74867AD200E41EDBA5D8B06B26F96052"
+    },
+    {
+      "GROSS_AMOUNT": 117.81,
+      "NET_AMOUNT": 99,
+      "TAX_AMOUNT": 18.81,
+      "CURRENCY_code": "EUR",
+      "NODE_KEY": "02BD2137-0890-1EEA-A6C2-AB55C1979349",
+      "PARENT_KEY_NODE_KEY": "02BD2137-0890-1EEA-A6C2-BB55C1979002",
+      "PO_ITEM_POS": 20,
+      "PRODUCT_GUID_NODE_KEY": "74867AD200E41EDBA5D8B06B26EE2052"
+    }
+  ]
+}
+
+### Get a single PO
+http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet/02BD2137-0890-1EEA-A6C2-BB55C1981001?$expand=Items
+
+### Get a single PO
+http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet/02BD2137-0890-1EEA-A6C2-BB55C1979000
+
+### Call the boost call
+POST http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSet/02BD2137-0890-1EEA-A6C2-BB55C1979000/boost
+Content-Type: application/json
+
+{}
+
+### Call the function to get top 3 most expensive POs
+GET http://localhost:4004/odata/v4/CatalogService/mostExpensivePO(top = 6)
