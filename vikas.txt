@@ -1,2 +1,3 @@
 Welcome to CAPm git at 24082026 17.15 
 Welcome to world of CAPM with Git!
+Ready to test CTMS on 24082026 at 20.45
