@@ -5,6 +5,7 @@ using {
     Currency,
     Country
 } from '@sap/cds/common';
+using {Attachments} from '@cap-js/attachments';
 
 // Unique name for project
 namespace vikas.db;
@@ -100,21 +101,22 @@ context transaction {
 
     entity purchaseorder : common.amount, cuid {
         //key NODE_KEY         : common.Guid                               @title: '{i18n>PO_KEY}';
-            PO_ID            : String(32)                                @title: '{i18n>PO_ID}';
-            PARTNER_GUID     : Association to one master.businesspartner @title: '{i18n>PARTNER_KEY}';
-            LIFECYCLE_STATUS : String(1)                                 @title: '{i18n>STATUS}';
-            OVERALL          : Association to one master.StatusCode      @title: '{i18n>STATUS}'; //common.Guid @title:
-            NOTE             : String(255)                               @title: '{i18n>NOTE}';
-            Items            : Composition of many poitems //Association to
-                                   on Items.PARENT_KEY = $self
-                                                                         @title: '{i18n>PO_ITEM_KEY}'
+        PO_ID            : String(32)                                @title: '{i18n>PO_ID}';
+        PARTNER_GUID     : Association to one master.businesspartner @title: '{i18n>PARTNER_KEY}';
+        LIFECYCLE_STATUS : String(1)                                 @title: '{i18n>STATUS}';
+        OVERALL          : Association to one master.StatusCode      @title: '{i18n>STATUS}'; //common.Guid @title:
+        NOTE             : String(255)                               @title: '{i18n>NOTE}';
+        Items            : Composition of many poitems //Association to
+                               on Items.PARENT_KEY = $self
+                                                                     @title: '{i18n>PO_ITEM_KEY}';
+        attachments      : Composition of many Attachments;
     }
 
     entity poitems : common.amount, cuid {
         //key NODE_KEY     : common.Guid                       @title: '{i18n>PO_ITEM_KEY}';
-            PARENT_KEY   : Association to one purchaseorder  @title: '{i18n>PO_KEY}';
-            PO_ITEM_POS  : Integer                           @title: '{i18n>PO_ITEM_POS}';
-            PRODUCT_GUID : Association to one master.product @title: '{i18n>PORDUCT_KEY}';
+        PARENT_KEY   : Association to one purchaseorder  @title: '{i18n>PO_KEY}';
+        PO_ITEM_POS  : Integer                           @title: '{i18n>PO_ITEM_POS}';
+        PRODUCT_GUID : Association to one master.product @title: '{i18n>PORDUCT_KEY}';
 
     }
 
