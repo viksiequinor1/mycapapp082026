@@ -13,7 +13,7 @@ context CDSView {
             key PO_ID                             as ![PurchseOrderId],
                 Items.PO_ITEM_POS                 as ![ItemsPosition],
                 PARTNER_GUID.BP_ID                as ![SupplierId],
-                PARTNER_GUID.COMPANY_NAME         as ![ComapanyName],
+                PARTNER_GUID.COMPANY_NAME         as ![CompanyName],
                 Items.GROSS_AMOUNT                as ![GrossAmount],
                 Items.NET_AMOUNT                  as ![NetAmount],
                 Items.TAX_AMOUNT                  as ![TaxAmount],

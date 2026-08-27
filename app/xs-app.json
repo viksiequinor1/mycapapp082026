@@ -11,6 +11,13 @@
             "csrfProtection": true
         },
         {
+            "source": "^/poanalytics/webapp/(.*)$",
+            "localDir": "poanalytics/webapp/",
+            "target": "$1",
+            "authenticationType": "none",
+            "csrfProtection": true
+        },
+        {
             "source": "^/(.*)$",
             "authenticationType": "xsuaa",
             "destination": "srv-api"
