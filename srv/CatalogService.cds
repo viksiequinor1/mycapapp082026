@@ -82,3 +82,5 @@ service CatalogService @(
 
     function mostExpensivePO(top: Integer) returns many PurchaseOrderSet;
 }
+
+annotate CatalogService with @mcp @odata;
