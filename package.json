@@ -9,6 +9,7 @@
     "@cap-js/hana": "^2",
     "@cap-js/mcp": "^1.4.3",
     "@sap/cds": "^9",
+    "@sap/cds-mtxs": "^3",
     "@sap/xssec": "^4"
   },
   "devDependencies": {
@@ -35,9 +36,11 @@
         "[development]": {
           "kind": "mocked",
           "users": {
-            "vikas": {
+            "akash": {
               "password": "1234",
+              "tenant" : "t1",
               "roles": [
+                "Edit",
                 "Display"
               ],
               "attr": {
@@ -46,12 +49,13 @@
             },
             "varun": {
               "password": "4321",
+              "tenant" : "t2",
               "roles": [
                 "Edit",
                 "Display"
               ],
               "attr": {
-                "ReferenceAttribute": "RBI"
+                "ReferenceAttribute": "My Bank of London"
               }
             }
           }
@@ -65,8 +69,13 @@
       "[production]": {
         "auth": {
           "kind": "xsuaa"
-        }
+        },
+        "multitenancy": true
+      },
+      "[with-mtx]": {
+        "multitenancy": true
       }
-    }
+    },
+    "profile": "with-mtx-sidecar"
   }
 }

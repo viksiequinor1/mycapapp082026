@@ -2,14 +2,18 @@
 ### Get the service document 
 
 http://localhost:4004/odata/v4/CatalogService
-Authorization: Basic vikas:1234
+Authorization: Basic akash:1234
 
 ### Service metadata - describes skeleton of the service
 http://localhost:4004/odata/v4/CatalogService/$metadata
 
 ### Fetch all employee records
-http://localhost:4004/odata/v4/CatalogService/EmployeeSet
-Authorization: Basic vikas:1234
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet/$count
+Authorization: Basic akash:1234
+
+### Fetch all employee records
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet/$count
+Authorization: Basic varun:4321
 
 ### Fetch all employee records
 http://localhost:4004/odata/v2/CatalogService/EmployeeSet
@@ -56,7 +60,7 @@ Content-Type: application/json
 Authorization: Basic varun:4321
 
     {
-      "nameFirst": "Christiano1",
+      "nameFirst": "Christiano2",
       "nameMiddle": null,
       "nameLast": "Ronaldo1",
       "nameInitials": null,
@@ -69,7 +73,7 @@ Authorization: Basic varun:4321
       "salaryAmount": 100000,
       "accountNumber": "46789",
       "bankId": "510000655",
-      "bankName": "RBI",
+      "bankName": "My Bank of London",
       "country_code": null
       
     }
